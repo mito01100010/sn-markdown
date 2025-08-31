@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hello SN Plugin</title>
+  <script src="https://unpkg.com/sn-extension-api/dist/sn.min.js"></script>
+</head>
+<body style="margin:1em; font-family:sans-serif;">
+  <h2>Hello Standard Notes</h2>
+  <textarea id="editor" style="width:100%;height:200px;"></textarea>
+
+  <script>
+    const snApi = window.snApi;
+    snApi.initialize();
+
+    snApi.subscribe(() => {
+      document.getElementById('editor').value = snApi.text || '';
+    });
+
+    document.getElementById('editor').addEventListener('input', (e) => {
+      snApi.text = e.target.value;
+    });
+  </script>
+</body>
+</html>
